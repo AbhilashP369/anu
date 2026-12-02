@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f6f1e7;
+  --ivory-soft: #faf7f0;
+  --beige: #e7dec8;
+  --beige-muted: #d6c9b2;
+  --brown-deep: #241b15;
+  --brown-warm: #4a382c;
+  --brown-muted: #766151;
+  --terracotta: #b55b41;
+  --terracotta-soft: #c97358;
+  --gold: #c59b5f;
+  --gold-light: #dec092;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ivory);
+    color: var(--brown-deep);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--brown-deep);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(197, 155, 95, 0.28);
+    color: var(--brown-deep);
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Subtle paper grain overlay for warm editorial texture */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
