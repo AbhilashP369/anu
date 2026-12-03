@@ -312,6 +312,20 @@ export function RsvpSection() {
           {INVITATION_CONFIG.event.shortLocation} ·{" "}
           {INVITATION_CONFIG.event.shortDate}
         </p>
+
+        <div className="mx-auto my-5 h-px w-14 bg-[#C59B5F]/35" />
+
+        <p className="text-[11px] tracking-[0.16em] text-[#766151]/85">
+          Digital Invitation by{" "}
+          <a
+            href="https://inviteus.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#8C6D46] underline decoration-[#C59B5F]/50 underline-offset-4 transition-colors hover:text-[#B55B41]"
+          >
+            InviteUs
+          </a>
+        </p>
       </footer>
     </section>
   );

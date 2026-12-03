@@ -21,8 +21,8 @@ export const INVITATION_CONFIG = {
   },
   openingBlessing: "Peace be to this house",
   detailsIntro: [
-    "By God’s abundant grace and the prayers of our loved ones, our dream of a home amidst the serene, misty hills of Kulamavu in Idukki has finally come to life. What began as a quiet hope is now a warm sanctuary ready to be filled with faith, gratitude, and joy.",
-    "As we open the doors of Kanamkombil (H) for the very first time, your presence means everything to us. Join us at 10:45 AM as we step across the threshold together, share unhurried conversations in the veranda, and gather for lunch at 12:00 PM in good company.",
+    "By God’s grace and the prayers of our family and friends, our dream of building a new home in the peaceful hills of Kulamavu, Idukki has come true. We are truly thankful and excited to fill this home with love, faith, and happy memories.",
+    "As we open the doors of Kanamkombil (H) for the very first time, having you with us means the world. Please join us at 10:45 AM to bless our new home, spend quality time together, and share lunch with us at 12:00 PM.",
   ],
   ctaLabel: "JOIN THE CELEBRATION",
   family: {
@@ -37,18 +37,18 @@ export const INVITATION_CONFIG = {
   schedule: [
     {
       time: "10:45 AM",
-      title: "Warm Welcome & Threshold",
-      note: "Stepping into our new home together with loved ones.",
+      title: "Warm Welcome",
+      note: "Stepping into our new home together with family and friends.",
     },
     {
       time: "11:30 AM",
-      title: "Courtyard Gathering",
-      note: "Unhurried conversations, music, and shared stories in the veranda.",
+      title: "Family Gathering",
+      note: "Good talks, music, and happy moments together in the veranda.",
     },
     {
       time: "12:00 PM",
       title: "Lunch",
-      note: "Lunch served in good company with family and dear friends.",
+      note: "Join us for a warm lunch together with family and friends.",
     },
   ],
 } as const;
