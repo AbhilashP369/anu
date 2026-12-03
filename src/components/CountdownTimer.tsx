@@ -60,7 +60,7 @@ export function CountdownTimer() {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Countdown to Housewarming"
-      className="mx-auto mt-10 max-w-2xl border border-[#C59B5F]/45 bg-[#FAF7F0]/85 px-4 py-6 text-center shadow-[0_14px_40px_-24px_rgba(36,27,21,0.12)] sm:mt-12 sm:px-8 sm:py-7"
+      className="mx-auto mt-5 max-w-2xl border border-[#C59B5F]/45 bg-[#FAF7F0]/85 px-4 py-6 text-center shadow-[0_14px_40px_-24px_rgba(36,27,21,0.12)] sm:mt-6 sm:px-8 sm:py-7"
     >
       <div className="mb-4 flex items-center justify-center gap-3">
         <span className="h-px w-6 bg-[#C59B5F]/55" />

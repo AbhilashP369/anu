@@ -21,6 +21,17 @@ export const metadata: Metadata = {
   title: "Kanamkombil (H) — Housewarming Celebration | Anu Benny & Family",
   description:
     "With love, we invite you to our housewarming celebration at Kanamkombil (H), Kulamavu, Idukki, Kerala on 09 January 2027 at 10:45 AM.",
+  openGraph: {
+    title: "Kanamkombil (H) — Housewarming Celebration | Anu Benny & Family",
+    description:
+      "Join us on 09 January 2027 at 10:45 AM in Kulamavu, Idukki, Kerala as we celebrate our new home.",
+    images: [
+      {
+        url: "/images/home-render.jpg",
+        alt: "Kanamkombil (H) Housewarming Celebration",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

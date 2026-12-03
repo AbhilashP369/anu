@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Calendar,
   Clock,
@@ -10,6 +10,7 @@ import {
   Copy,
   Check,
   ExternalLink,
+  X,
 } from "lucide-react";
 import { INVITATION_CONFIG } from "@/config/invitation";
 import { CountdownTimer } from "./CountdownTimer";
@@ -19,6 +20,16 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 export function InvitationDetails() {
   const [copied, setCopied] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+
+  useEffect(() => {
+    if (!previewOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewOpen]);
 
   const handleCopyLocation = async () => {
     try {
@@ -61,35 +72,75 @@ export function InvitationDetails() {
       <EditorialSectionBackdrop variant="ivory" />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-8 lg:px-10">
-        {/* Editorial introduction */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.85, ease: EASE_EDITORIAL }}
-          className="mx-auto max-w-2xl text-center"
-        >
-          <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#C59B5F]/60" />
-            <span className="text-[10px] font-medium tracking-[0.3em] text-[#B55B41] uppercase">
-              The Celebration
-            </span>
-            <span className="h-px w-8 bg-[#C59B5F]/60" />
-          </div>
+        {/* Editorial introduction + Real Home Arch Showcase */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Arched Home Showcase (second on mobile, left on laptop) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
+            className="order-2 mx-auto w-full max-w-lg lg:order-1 lg:col-span-6 lg:max-w-none"
+          >
+            <button
+              type="button"
+              onClick={() => setPreviewOpen(true)}
+              aria-label="View full house image"
+              className="group relative block w-full cursor-pointer overflow-hidden rounded-t-[90px] border border-[#C59B5F]/25 bg-[#FAF7F0]/70 p-1.5 text-left shadow-[0_24px_60px_-28px_rgba(36,27,21,0.14)] transition-colors hover:border-[#C59B5F]/50 sm:rounded-t-[130px] sm:p-2"
+            >
+              <div className="relative aspect-video w-full overflow-hidden rounded-t-[84px] sm:rounded-t-[122px]">
+                <motion.img
+                  src="/images/home-render.jpg"
+                  alt={`${INVITATION_CONFIG.houseName} ${INVITATION_CONFIG.houseSuffix} new home in ${INVITATION_CONFIG.event.location}`}
+                  initial={{ scale: 1.04 }}
+                  whileInView={{ scale: 1.0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 1.4, ease: EASE_EDITORIAL }}
+                  className="h-full w-full object-cover object-center sepia-[0.08] brightness-[0.98] transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                {/* Soft faded edge & bottom vignette */}
+                <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_26px_rgba(246,241,231,0.75)]" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F6F1E7] via-[#F6F1E7]/50 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-2 text-center">
+                  <span className="text-[9px] font-medium tracking-[0.26em] text-[#4A382C] uppercase sm:text-[10px]">
+                    {INVITATION_CONFIG.houseName} {INVITATION_CONFIG.houseSuffix} ·{" "}
+                    {INVITATION_CONFIG.event.shortLocation}
+                  </span>
+                </div>
+              </div>
+            </button>
+          </motion.div>
 
-          <h2 className="font-serif-editorial mb-4 text-3xl leading-tight font-light text-[#241B15] sm:mb-5 sm:text-5xl">
-            Gathered in Warmth at{" "}
-            <span className="italic text-[#8C6D46]">
-              {INVITATION_CONFIG.houseName}
-            </span>
-          </h2>
+          {/* Welcoming Story (first on mobile, right on laptop) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.85, delay: 0.1, ease: EASE_EDITORIAL }}
+            className="order-1 mx-auto max-w-2xl text-center lg:order-2 lg:col-span-6 lg:text-left"
+          >
+            <div className="mb-5 flex items-center justify-center gap-3 lg:justify-start">
+              <span className="h-px w-8 bg-[#C59B5F]/60" />
+              <span className="text-[10px] font-medium tracking-[0.3em] text-[#B55B41] uppercase">
+                The Celebration
+              </span>
+              <span className="h-px w-8 bg-[#C59B5F]/60" />
+            </div>
 
-          <div className="space-y-4 text-sm leading-relaxed text-[#4A382C]/88 sm:text-base sm:leading-relaxed">
-            {INVITATION_CONFIG.detailsIntro.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-        </motion.div>
+            <h2 className="font-serif-editorial mb-4 text-3xl leading-tight font-light text-[#241B15] sm:mb-5 sm:text-5xl">
+              Gathered in Warmth at{" "}
+              <span className="italic text-[#8C6D46]">
+                {INVITATION_CONFIG.houseName}
+              </span>
+            </h2>
+
+            <div className="space-y-4 text-sm leading-relaxed text-[#4A382C]/88 sm:text-base sm:leading-relaxed">
+              {INVITATION_CONFIG.detailsIntro.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          </motion.div>
+        </div>
 
         {/* Program Date Countdown */}
         <CountdownTimer />
@@ -309,6 +360,52 @@ export function InvitationDetails() {
           </div>
         </motion.div>
       </div>
+
+      {/* Home Image Lightbox Modal */}
+      <AnimatePresence>
+        {previewOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Home image preview"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setPreviewOpen(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B1410]/85 p-4 backdrop-blur-sm sm:p-8"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl overflow-hidden border border-[#C59B5F]/40 bg-[#FAF7F0] p-2 shadow-2xl sm:p-3"
+            >
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(false)}
+                aria-label="Close image preview"
+                className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#241B15]/85 text-[#FAF7F0] shadow-md transition-colors hover:bg-[#B55B41] sm:top-5 sm:right-5"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <img
+                src="/images/home-render.jpg"
+                alt={`${INVITATION_CONFIG.houseName} ${INVITATION_CONFIG.houseSuffix} new home in ${INVITATION_CONFIG.event.location}`}
+                className="max-h-[80svh] w-full object-contain"
+              />
+
+              <p className="py-2 text-center text-[10px] font-medium tracking-[0.24em] text-[#4A382C] uppercase sm:text-xs">
+                {INVITATION_CONFIG.houseName} {INVITATION_CONFIG.houseSuffix} ·{" "}
+                {INVITATION_CONFIG.event.location}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
