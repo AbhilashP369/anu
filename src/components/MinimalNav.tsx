@@ -47,23 +47,23 @@ export function MinimalNav({ visible, onReplayCard }: MinimalNavProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-8 lg:px-10">
         <a
           href="#hero"
-          className="group inline-flex items-center gap-3 focus:outline-none"
+          className="group inline-flex items-center gap-2 focus:outline-none sm:gap-3"
           aria-label="Kanamkombil Housewarming Home"
         >
           <ArchMonogram
             letter={INVITATION_CONFIG.monogram}
-            className={`h-9 w-8 transition-colors duration-300 ${
+            className={`h-8 w-7 transition-colors duration-300 sm:h-9 sm:w-8 ${
               scrolled
                 ? "text-[#8C6D46] group-hover:text-[#B55B41]"
                 : "text-[#DEC092] group-hover:text-[#FAF7F0]"
             }`}
           />
           <div className="flex flex-col">
-            <span className="font-serif-editorial text-sm tracking-[0.22em] uppercase sm:text-base">
+            <span className="font-serif-editorial text-xs tracking-[0.18em] uppercase sm:text-base sm:tracking-[0.22em]">
               {INVITATION_CONFIG.houseName}
             </span>
             <span
-              className={`text-[10px] tracking-[0.26em] uppercase transition-colors ${
+              className={`text-[9px] tracking-[0.2em] uppercase transition-colors sm:text-[10px] sm:tracking-[0.26em] ${
                 scrolled ? "text-[#766151]" : "text-[#DEC092]/80"
               }`}
             >
@@ -107,22 +107,22 @@ export function MinimalNav({ visible, onReplayCard }: MinimalNavProps) {
           </button>
         </nav>
 
-        <div className="flex items-center gap-2 sm:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:hidden">
           <button
             type="button"
             onClick={onReplayCard}
             aria-label="Replay Opening Card"
-            className={`inline-flex items-center justify-center rounded-full border p-2 transition-colors ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
               scrolled
                 ? "border-[#8C6D46]/40 text-[#241B15]"
                 : "border-[#DEC092]/45 text-[#FAF7F0]"
             }`}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3 w-3" />
           </button>
           <a
             href="#location"
-            className={`inline-flex items-center rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.22em] uppercase transition-all duration-300 ${
+            className={`inline-flex h-8 items-center rounded-full border px-3 text-[9px] font-medium tracking-[0.16em] uppercase transition-all duration-300 ${
               scrolled
                 ? "border-[#8C6D46]/40 text-[#241B15] hover:bg-[#241B15] hover:text-[#FAF7F0]"
                 : "border-[#DEC092]/50 text-[#FAF7F0] hover:bg-[#DEC092] hover:text-[#241B15]"

@@ -1,21 +1,113 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Send } from "lucide-react";
+import { Check, Send, X } from "lucide-react";
 import { INVITATION_CONFIG } from "@/config/invitation";
+import { EditorialSectionBackdrop } from "./IndianOrnaments";
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+const WISHES_STORAGE_KEY = "kanamkombil-wishes-v1";
+
+interface WishItem {
+  id: string;
+  name: string;
+  message: string;
+  createdAt: number;
+}
+
+function createWishId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function WishCard({
+  wish,
+  onRemove,
+}: {
+  wish: WishItem;
+  onRemove: (id: string) => void;
+}) {
+  return (
+    <article className="relative flex w-[250px] shrink-0 flex-col justify-between border border-[#D6C9B2] bg-[#FAF7F0] p-4 pr-9 shadow-[0_10px_28px_-18px_rgba(36,27,21,0.2)] sm:w-[290px]">
+      <button
+        type="button"
+        onClick={() => onRemove(wish.id)}
+        aria-label={`Remove wish from ${wish.name}`}
+        title="Remove wish"
+        className="absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full text-[#766151] transition-colors hover:bg-[#EFE8DA] hover:text-[#B55B41]"
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+
+      <p className="text-xs leading-relaxed text-[#4A382C] sm:text-sm">
+        &ldquo;{wish.message}&rdquo;
+      </p>
+
+      <p className="font-serif-editorial mt-3 text-base font-medium text-[#241B15]">
+        — {wish.name}
+      </p>
+    </article>
+  );
+}
 
 export function RsvpSection() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [lastSender, setLastSender] = useState("");
+  const [wishes, setWishes] = useState<WishItem[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(WISHES_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as WishItem[];
+        if (Array.isArray(parsed)) {
+          setWishes(parsed);
+        }
+      }
+    } catch {
+      // Ignore malformed storage
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(wishes));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [wishes, hydrated]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
+    const trimmedName = name.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedMessage) return;
+
+    const newWish: WishItem = {
+      id: createWishId(),
+      name: trimmedName,
+      message: trimmedMessage,
+      createdAt: Date.now(),
+    };
+
+    setWishes((prev) => [newWish, ...prev]);
+    setLastSender(trimmedName);
+    setName("");
+    setMessage("");
     setSubmitted(true);
+  };
+
+  const handleRemoveWish = (id: string) => {
+    setWishes((prev) => prev.filter((item) => item.id !== id));
   };
 
   const handleReset = () => {
@@ -27,9 +119,10 @@ export function RsvpSection() {
   return (
     <section
       id="rsvp"
-      className="relative border-t border-[#E7DEC8] bg-[#EFE8DA] py-16 text-[#241B15] sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-t border-[#E7DEC8] bg-[#EFE8DA] py-16 text-[#241B15] sm:py-24 lg:py-28"
     >
       <div className="paper-grain pointer-events-none absolute inset-0" />
+      <EditorialSectionBackdrop variant="beige" />
 
       <div className="relative mx-auto max-w-xl px-4 sm:px-8">
         <motion.div
@@ -78,11 +171,11 @@ export function RsvpSection() {
                   <Check className="h-5 w-5" />
                 </div>
                 <h3 className="font-serif-editorial text-3xl font-light text-[#241B15]">
-                  Thank You, {name}
+                  Thank You, {lastSender}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#4A382C]/85">
-                  Your message has been received with warmth. We look forward to
-                  seeing you on {INVITATION_CONFIG.event.date} at{" "}
+                  Your message has been added below with warmth. We look forward
+                  to seeing you on {INVITATION_CONFIG.event.date} at{" "}
                   {INVITATION_CONFIG.event.time} in{" "}
                   {INVITATION_CONFIG.event.shortLocation}.
                 </p>
@@ -154,19 +247,72 @@ export function RsvpSection() {
             )}
           </AnimatePresence>
         </motion.div>
-
-        {/* Minimal Editorial Footer */}
-        <footer className="mt-16 text-center text-xs text-[#766151]">
-          <p className="font-serif-editorial text-lg text-[#4A382C]">
-            {INVITATION_CONFIG.family.closingLine}
-          </p>
-          <p className="mt-2 tracking-[0.24em] uppercase">
-            {INVITATION_CONFIG.houseName} {INVITATION_CONFIG.houseSuffix} ·{" "}
-            {INVITATION_CONFIG.event.shortLocation} ·{" "}
-            {INVITATION_CONFIG.event.shortDate}
-          </p>
-        </footer>
       </div>
+
+      {/* Moving Wish Cards Strip */}
+      {wishes.length > 0 && (
+        <div
+          aria-label="Submitted wishes"
+          className="relative mx-auto mt-10 max-w-5xl px-4 sm:mt-12 sm:px-8"
+        >
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="h-px w-6 bg-[#C59B5F]/50" />
+            <span className="text-[10px] font-medium tracking-[0.26em] text-[#8C6D46] uppercase">
+              Wishes Shared ({wishes.length})
+            </span>
+            <span className="h-px w-6 bg-[#C59B5F]/50" />
+          </div>
+
+          {wishes.length === 1 ? (
+            <div className="flex justify-center">
+              <motion.div
+                animate={{ x: [-8, 8, -8] }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <WishCard wish={wishes[0]} onRemove={handleRemoveWish} />
+              </motion.div>
+            </div>
+          ) : (
+            <div className="wishes-marquee-wrapper relative overflow-x-auto overflow-y-hidden py-1 sm:overflow-hidden">
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-[#EFE8DA] to-transparent sm:block" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-[#EFE8DA] to-transparent sm:block" />
+
+              <div className="animate-wishes-marquee gap-4">
+                {wishes.map((wish) => (
+                  <WishCard
+                    key={`primary-${wish.id}`}
+                    wish={wish}
+                    onRemove={handleRemoveWish}
+                  />
+                ))}
+                {wishes.map((wish) => (
+                  <WishCard
+                    key={`loop-${wish.id}`}
+                    wish={wish}
+                    onRemove={handleRemoveWish}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Minimal Editorial Footer */}
+      <footer className="relative mx-auto mt-14 max-w-xl px-4 text-center text-xs text-[#766151] sm:mt-16 sm:px-8">
+        <p className="font-serif-editorial text-lg text-[#4A382C]">
+          {INVITATION_CONFIG.family.closingLine}
+        </p>
+        <p className="mt-2 tracking-[0.24em] uppercase">
+          {INVITATION_CONFIG.houseName} {INVITATION_CONFIG.houseSuffix} ·{" "}
+          {INVITATION_CONFIG.event.shortLocation} ·{" "}
+          {INVITATION_CONFIG.event.shortDate}
+        </p>
+      </footer>
     </section>
   );
 }

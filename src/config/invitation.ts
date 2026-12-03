@@ -12,10 +12,18 @@ export const INVITATION_CONFIG = {
     shortDate: "09 · 01 · 2027",
     day: "Saturday",
     time: "10:45 AM",
+    targetIso: "2027-01-09T10:45:00+05:30",
     location: "Kulamavu, Idukki, Kerala",
     shortLocation: "Kulamavu, Idukki",
-    mapsQuery: "https://maps.google.com/?q=Kulamavu,Idukki,Kerala",
+    mapsQuery: "https://maps.app.goo.gl/r9Ed9nKeku5jEsoc9?g_st=iw",
+    mapsEmbedUrl:
+      "https://www.google.com/maps?q=9.7845902,76.8873731&output=embed",
   },
+  openingBlessing: "Peace be to this house",
+  detailsIntro: [
+    "By God’s abundant grace and the prayers of our loved ones, our dream of a home amidst the serene, misty hills of Kulamavu in Idukki has finally come to life. What began as a quiet hope is now a warm sanctuary ready to be filled with faith, gratitude, and joy.",
+    "As we open the doors of Kanamkombil (H) for the very first time, your presence means everything to us. Join us at 10:45 AM as we step across the threshold together, share unhurried conversations in the veranda, and gather for lunch at 12:00 PM in good company.",
+  ],
   ctaLabel: "JOIN THE CELEBRATION",
   family: {
     host: "Anu Benny",
@@ -38,9 +46,9 @@ export const INVITATION_CONFIG = {
       note: "Unhurried conversations, music, and shared stories in the veranda.",
     },
     {
-      time: "12:45 PM",
-      title: "Celebration Feast",
-      note: "A traditional Kerala sadhya & festive lunch in good company.",
+      time: "12:00 PM",
+      title: "Lunch",
+      note: "Lunch served in good company with family and dear friends.",
     },
   ],
 } as const;

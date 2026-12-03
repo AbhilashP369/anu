@@ -220,3 +220,69 @@ export function ArchMonogram({
   );
 }
 
+export function GraceCross({
+  className = "",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 2.5V29.5M5.5 10.5H18.5"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="10.5" r="1.4" fill="currentColor" opacity="0.85" />
+    </svg>
+  );
+}
+
+export function EditorialSectionBackdrop({
+  variant = "ivory",
+}: {
+  variant?: "ivory" | "beige";
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      {/* Soft warm radial light washes to break up flat margins */}
+      <div
+        className={`absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full blur-3xl ${
+          variant === "ivory" ? "bg-[#C59B5F]/10" : "bg-[#B55B41]/8"
+        }`}
+      />
+      <div
+        className={`absolute -right-24 -bottom-24 h-[460px] w-[460px] rounded-full blur-3xl ${
+          variant === "ivory" ? "bg-[#B55B41]/8" : "bg-[#C59B5F]/12"
+        }`}
+      />
+
+      {/* Subtle architectural side framing lines on tablet/desktop */}
+      <div className="absolute inset-y-6 right-5 left-5 hidden border-x border-[#C59B5F]/18 md:block lg:right-10 lg:left-10" />
+      <div className="absolute inset-y-10 right-7 left-7 hidden border-x border-[#C59B5F]/10 xl:block lg:right-12 lg:left-12" />
+
+      {/* Delicate botanical flourishes in outer margins */}
+      <BotanicalSprig className="absolute top-20 -left-4 hidden h-48 w-36 text-[#C59B5F]/22 lg:block" />
+      <BotanicalSprig
+        flip
+        className="absolute top-24 -right-4 hidden h-48 w-36 text-[#C59B5F]/22 lg:block"
+      />
+      <BotanicalSprig className="absolute bottom-20 -left-4 hidden h-44 w-32 rotate-12 text-[#C59B5F]/18 xl:block" />
+      <BotanicalSprig
+        flip
+        className="absolute -right-4 bottom-24 hidden h-44 w-32 -rotate-12 text-[#C59B5F]/18 xl:block"
+      />
+    </div>
+  );
+}
+
+

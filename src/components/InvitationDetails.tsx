@@ -12,7 +12,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { INVITATION_CONFIG } from "@/config/invitation";
-import { BotanicalSprig } from "./IndianOrnaments";
+import { CountdownTimer } from "./CountdownTimer";
+import { BotanicalSprig, EditorialSectionBackdrop } from "./IndianOrnaments";
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
@@ -57,6 +58,7 @@ export function InvitationDetails() {
       className="relative overflow-hidden bg-[#F6F1E7] py-16 text-[#241B15] sm:py-24 lg:py-32"
     >
       <div className="paper-grain pointer-events-none absolute inset-0" />
+      <EditorialSectionBackdrop variant="ivory" />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-8 lg:px-10">
         {/* Editorial introduction */}
@@ -82,15 +84,18 @@ export function InvitationDetails() {
             </span>
           </h2>
 
-          <p className="text-sm leading-relaxed text-[#4A382C]/85 sm:text-base">
-            Nestled amidst the misty hills of Kulamavu in Idukki, our new home
-            awaits the laughter of family and dear friends. Join us as we step
-            across the threshold and fill these spaces with warmth.
-          </p>
+          <div className="space-y-4 text-sm leading-relaxed text-[#4A382C]/88 sm:text-base sm:leading-relaxed">
+            {INVITATION_CONFIG.detailsIntro.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
         </motion.div>
 
+        {/* Program Date Countdown */}
+        <CountdownTimer />
+
         {/* Three-pillar event strip */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-3 md:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-3 md:gap-8">
           {details.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -215,8 +220,8 @@ export function InvitationDetails() {
             {/* Right Embedded Google Map */}
             <div className="relative h-[280px] border-t border-[#D6C9B2] bg-[#EAE0D0] sm:h-[360px] lg:col-span-7 lg:h-auto lg:min-h-[440px] lg:border-t-0 lg:border-l">
               <iframe
-                title="Google Map showing Kulamavu, Idukki, Kerala"
-                src="https://www.google.com/maps?q=Kulamavu,+Idukki,+Kerala&output=embed"
+                title={`Google Map showing ${INVITATION_CONFIG.houseName} ${INVITATION_CONFIG.houseSuffix} housewarming location`}
+                src={INVITATION_CONFIG.event.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

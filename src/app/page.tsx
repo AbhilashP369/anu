@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
+import {
+  BackgroundMusic,
+  type BackgroundMusicHandle,
+} from "@/components/BackgroundMusic";
 import { EditorialCursor } from "@/components/EditorialCursor";
 import { MinimalNav } from "@/components/MinimalNav";
 import { OpeningCardScene } from "@/components/OpeningCardScene";
@@ -11,6 +15,7 @@ import { RsvpSection } from "@/components/RsvpSection";
 
 export default function HomePage() {
   const [cardOpened, setCardOpened] = useState(false);
+  const musicRef = useRef<BackgroundMusicHandle | null>(null);
 
   const handleReplayCard = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -20,11 +25,13 @@ export default function HomePage() {
   return (
     <MotionConfig reducedMotion="user">
       <EditorialCursor />
+      <BackgroundMusic ref={musicRef} visible={cardOpened} />
 
       <AnimatePresence mode="wait">
         {!cardOpened && (
           <OpeningCardScene
             key="opening-card"
+            onStartOpen={() => musicRef.current?.startPlayback()}
             onOpen={() => setCardOpened(true)}
           />
         )}
