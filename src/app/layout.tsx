@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "Anu Benny & family invite you to our housewarming at Kulamavu, Idukki on Sat, 09 Jan 2027 at 10:45 AM.",
   openGraph: {
     type: "website",
+    url: "/",
     siteName: "Kanamkombil (H)",
     title: "Kanamkombil (H) · Housewarming Invitation",
     description:
