@@ -17,20 +17,35 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://kanamkombil.inviteus.in";
+
 export const metadata: Metadata = {
-  title: "Kanamkombil (H) — Housewarming Celebration | Anu Benny & Family",
+  metadataBase: new URL(siteUrl),
+  title: "Kanamkombil (H) · Housewarming Invitation",
   description:
-    "With love, we invite you to our housewarming celebration at Kanamkombil (H), Kulamavu, Idukki, Kerala on 09 January 2027 at 10:45 AM.",
+    "Anu Benny & family invite you to our housewarming at Kulamavu, Idukki on Sat, 09 Jan 2027 at 10:45 AM.",
   openGraph: {
-    title: "Kanamkombil (H) — Housewarming Celebration | Anu Benny & Family",
+    type: "website",
+    siteName: "Kanamkombil (H)",
+    title: "Kanamkombil (H) · Housewarming Invitation",
     description:
-      "Join us on 09 January 2027 at 10:45 AM in Kulamavu, Idukki, Kerala as we celebrate our new home.",
+      "Anu Benny & family invite you to our housewarming at Kulamavu, Idukki on Sat, 09 Jan 2027 at 10:45 AM.",
     images: [
       {
-        url: "/images/home-render.jpg",
-        alt: "Kanamkombil (H) Housewarming Celebration",
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Kanamkombil (H) Housewarming Invitation",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kanamkombil (H) · Housewarming Invitation",
+    description:
+      "Anu Benny & family invite you to our housewarming at Kulamavu, Idukki on Sat, 09 Jan 2027 at 10:45 AM.",
+    images: ["/images/og-preview.jpg"],
   },
 };
 
