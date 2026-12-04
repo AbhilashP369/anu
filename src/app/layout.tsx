@@ -40,8 +40,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/og-preview.jpg",
-        width: 1200,
-        height: 675,
+        width: 1024,
+        height: 563,
         alt: "Kanamkombil (H) Housewarming Invitation",
       },
     ],
